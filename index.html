@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work Diary — GFGC Chamarajanagar</title>
+<meta name="theme-color" content="#1F3A5F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --paper:#FAF6EC;
+  --paper-deep:#F1E9D8;
+  --line:#DCD0B2;
+  --ink:#241F18;
+  --ink-soft:#5A5246;
+  --navy:#1F3A5F;
+  --navy-deep:#142840;
+  --navy-light:#5C82A8;
+  --maroon:#8B2635;
+  --maroon-deep:#6E1D2A;
+  --gold:#B8924A;
+  --success:#2E7D5B;
+  --danger:#A23B3B;
+  --radius:10px;
+  --serif:'Lora',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--paper-deep) 1px, transparent 1px);
+  background-size: 100% 38px;
+  color:var(--ink);
+  font-family:var(--sans);
+  min-height:100vh;
+  padding-bottom:90px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a{color:inherit;}
+
+/* ===== Top bar ===== */
+.topbar{
+  background:linear-gradient(135deg,var(--navy-deep),var(--navy) 60%);
+  color:#F4EFE2;
+  padding:18px 16px 22px;
+  position:relative;
+  overflow:hidden;
+}
+.topbar::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:-1px; height:14px;
+  background:repeating-linear-gradient(45deg,var(--navy) 0 7px, var(--navy-deep) 7px 14px);
+  opacity:.35;
+}
+.topbar-inner{
+  max-width:880px; margin:0 auto; display:flex; align-items:flex-start; gap:14px;
+}
+.seal{
+  flex:0 0 auto; width:46px;height:46px; border-radius:50%;
+  border:2px solid var(--gold); display:flex; align-items:center; justify-content:center;
+  font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold);
+  background:rgba(255,255,255,.04);
+}
+.topbar h1{
+  font-family:var(--serif); font-weight:700; font-size:22px; margin:0 0 2px;
+  letter-spacing:.3px;
+}
+.topbar .sub{
+  font-size:12.5px; opacity:.78; letter-spacing:.4px;
+}
+.topbar .yearline{
+  font-size:11.5px; color:var(--gold); margin-top:6px; font-weight:600; letter-spacing:.6px;
+}
+
+/* ===== Profile bar ===== */
+.profile{
+  max-width:880px; margin:14px auto 0; padding:0 16px;
+  display:grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap:10px;
+}
+@media (max-width:640px){ .profile{grid-template-columns:1fr;} }
+.field{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:8px 12px;
+}
+.field label{
+  display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.6px;
+  color:var(--ink-soft); margin-bottom:2px; font-weight:600;
+}
+.field input{
+  border:none; outline:none; width:100%; font-size:14.5px; font-family:var(--serif);
+  font-weight:600; color:var(--ink); background:transparent;
+}
+
+/* ===== Week nav ===== */
+.weeknav{
+  max-width:880px; margin:14px auto 0; padding:0 16px;
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.weeknav .weeklabel{
+  font-family:var(--serif); font-weight:600; font-size:15px; flex:1 1 auto;
+  min-width:160px;
+}
+.weeknav .weeklabel small{display:block; font-size:11px; color:var(--ink-soft); font-weight:400; font-family:var(--sans);}
+.iconbtn{
+  border:1px solid var(--line); background:#fff; border-radius:8px; width:36px; height:36px;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px;
+  color:var(--navy); transition:transform .12s, background .12s;
+}
+.iconbtn:hover{background:var(--paper-deep);}
+.iconbtn:active{transform:scale(.92);}
+.pillbtn{
+  border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:999px;
+  padding:7px 14px; font-size:12.5px; font-weight:600; cursor:pointer; letter-spacing:.2px;
+}
+.pillbtn:hover{background:var(--navy); color:#fff;}
+
+/* ===== Day tabs (ribbon style) ===== */
+.tabs-wrap{max-width:880px; margin:18px auto 0; padding:0 16px;}
+.tabs{display:flex; gap:0; overflow-x:auto; scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  position:relative;
+  flex:1 1 0; min-width:78px; text-align:center; padding:10px 6px 22px;
+  font-family:var(--serif); font-weight:600; font-size:13px; letter-spacing:.3px;
+  cursor:pointer; color:#fff; user-select:none;
+  border-radius:8px 8px 0 0;
+  margin-right:4px;
+  clip-path: polygon(8% 0,92% 0,100% 100%,0% 100%);
+  transition: transform .15s, filter .15s;
+  opacity:.72;
+}
+.tab small{display:block; font-size:10px; font-weight:500; font-family:var(--sans); opacity:.85; margin-top:2px;}
+.tab:hover{opacity:.9;}
+.tab.active{opacity:1; transform:translateY(-3px); box-shadow:0 6px 10px -4px rgba(0,0,0,.35);}
+.tab.signed::before{
+  content:"✓"; position:absolute; top:4px; right:8px; font-size:10px; color:#fff; opacity:.9;
+}
+.tab:nth-child(1){background:var(--maroon-deep);}
+.tab:nth-child(2){background:#7A3A1E;}
+.tab:nth-child(3){background:var(--navy-deep);}
+.tab:nth-child(4){background:#3E5C3A;}
+.tab:nth-child(5){background:#4A3B6B;}
+.tab:nth-child(6){background:#8A6D1E;}
+
+/* ===== Day card ===== */
+.card{
+  max-width:880px; margin:0 auto 22px; padding:0 16px;
+}
+.sheet{
+  background:#fff; border:1px solid var(--line); border-radius:0 0 var(--radius) var(--radius);
+  box-shadow:0 10px 24px -16px rgba(20,30,40,.35);
+  padding:18px 16px 20px;
+}
+.sheet-head{
+  display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px;
+  border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:14px;
+}
+.sheet-head h2{
+  font-family:var(--serif); font-size:19px; margin:0; color:var(--navy-deep); letter-spacing:.3px;
+}
+.datefield{display:flex; align-items:center; gap:8px;}
+.datefield input{
+  border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-size:13px; font-family:var(--sans);
+}
+
+/* ===== Quick fill (whole day) ===== */
+.quickfill{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  background:var(--paper-deep); border:1px solid var(--line); border-radius:8px;
+  padding:8px 10px; margin-bottom:12px;
+}
+.qf-label{font-size:11.5px; font-weight:700; color:var(--ink-soft); white-space:nowrap;}
+.qf-chip{
+  border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:999px;
+  padding:5px 12px; font-size:12px; font-weight:600; cursor:pointer;
+}
+.qf-chip:hover{background:var(--navy); color:#fff;}
+.quickfill input[type=text]{
+  flex:1 1 140px; min-width:120px; border:1px solid var(--line); border-radius:6px;
+  padding:6px 8px; font-size:12.5px; font-family:var(--sans); background:#fff;
+}
+.qf-apply{
+  border:1px solid var(--success); background:#fff; color:var(--success); border-radius:6px;
+  padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;
+}
+.qf-apply:hover{background:var(--success); color:#fff;}
+.qf-clear{
+  border:1px solid var(--danger); background:#fff; color:var(--danger); border-radius:6px;
+  padding:6px 12px; font-size:12px; font-weight:600; cursor:pointer; margin-left:auto;
+}
+.qf-clear:hover{background:var(--danger); color:#fff;}
+
+/* ===== Class repeat pin & whole-day merge ===== */
+.descwrap{display:flex; align-items:flex-start; gap:3px;}
+.descwrap textarea{flex:1; min-width:0;}
+.pinbtn{
+  border:none; background:transparent; cursor:pointer; font-size:13px; opacity:.3;
+  padding:2px; line-height:1; flex:0 0 auto;
+}
+.pinbtn.pinned{opacity:1;}
+.pinbtn:hover{opacity:.8;}
+.wholedaycell{background:#FFF6DD; text-align:center; padding:16px 10px;}
+.wholedaywrap{display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap;}
+.wholedaywrap input{
+  font-family:var(--serif); font-weight:700; font-size:15px; text-align:center;
+  border:1px solid var(--line); border-radius:6px; padding:8px 14px; min-width:220px; background:#fff; color:var(--maroon-deep);
+}
+.wholedaywrap input:focus{outline:none; border-color:var(--navy);}
+#unmergeBtn{
+  border:1px dashed var(--navy); background:#fff; color:var(--navy); border-radius:6px;
+  padding:7px 12px; font-size:12px; font-weight:600; cursor:pointer;
+}
+#unmergeBtn:hover{background:var(--paper-deep);}
+
+table.diary{
+  width:100%; border-collapse:collapse; font-size:13.5px;
+  border:1.5px solid var(--ink);
+}
+table.diary th{
+  background:var(--navy-light); color:#fff; font-weight:600; font-size:11px; text-transform:uppercase;
+  letter-spacing:.4px; padding:9px 8px; text-align:left;
+  border:1px solid var(--navy);
+}
+table.diary td{
+  border:1px solid var(--line); padding:4px 6px; vertical-align:top;
+}
+table.diary tr:nth-child(even) td{background:#FBF8F0;}
+table.diary input, table.diary textarea{
+  width:100%; border:none; background:transparent; font-family:var(--sans); font-size:13.5px;
+  padding:6px 4px; resize:none; color:var(--ink);
+}
+table.diary input:focus, table.diary textarea:focus{
+  outline:none; background:#FFF6DD;
+}
+.col-period{width:96px;}
+.col-class{width:110px;}
+.col-remarks{width:100px;}
+.rowdel{
+  border:none; background:transparent; color:var(--danger); cursor:pointer; font-size:15px;
+  opacity:.5;
+}
+.rowdel:hover{opacity:1;}
+
+.addrow{
+  margin-top:10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+}
+.addrow button{
+  border:1px dashed var(--navy); background:#fff; color:var(--navy); border-radius:8px;
+  padding:7px 12px; font-size:12.5px; font-weight:600; cursor:pointer;
+}
+.addrow button:hover{background:var(--paper-deep);}
+#mergeRowsBtn{
+  border:1px dashed var(--success); color:var(--success);
+}
+#mergeRowsBtn:hover{background:#E7F4EE;}
+#undoDeleteBtn{
+  border:1px dashed var(--gold); color:var(--maroon-deep); background:#FFF8EA;
+}
+#undoDeleteBtn:hover{background:#FCEBC4;}
+
+/* ===== Signature block ===== */
+.signblock{
+  margin-top:18px; padding-top:14px; border-top:1px dashed var(--line);
+  display:grid; grid-template-columns:1fr 1fr; gap:16px;
+}
+@media (max-width:560px){.signblock{grid-template-columns:1fr;}}
+.signbox label{font-size:10.5px; text-transform:uppercase; letter-spacing:.5px; color:var(--ink-soft); font-weight:700; display:block; margin-bottom:6px;}
+.signrow{display:flex; gap:8px; align-items:center;}
+.signrow input[type=text]{
+  flex:1; border:none; border-bottom:1.5px solid var(--ink); padding:5px 2px; font-family:var(--serif);
+  font-size:14px; background:transparent; outline:none;
+}
+.signrow input[type=text]:focus{border-bottom-color:var(--navy);}
+select.hodstatus{
+  border:1px solid var(--line); border-radius:6px; padding:5px 8px; font-size:12.5px; background:#fff;
+}
+
+
+/* ===== Bottom toolbar ===== */
+.toolbar{
+  position:fixed; left:0; right:0; bottom:0;
+  background:#fff; border-top:1px solid var(--line);
+  box-shadow:0 -8px 20px -16px rgba(0,0,0,.4);
+  padding:10px 14px; display:flex; gap:8px; align-items:center; justify-content:space-between;
+  z-index:50;
+}
+.toolbar .left{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+.toolbar .save-status{font-size:11.5px; color:var(--ink-soft); display:flex; align-items:center; gap:6px;}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--success); transition:background .2s;}
+.dot.dirty{background:var(--gold);}
+.tbtn{
+  border:none; border-radius:8px; padding:9px 13px; font-size:12.5px; font-weight:600; cursor:pointer;
+  display:flex; align-items:center; gap:6px;
+}
+.tbtn.primary{background:var(--navy); color:#fff;}
+.tbtn.primary:hover{background:var(--navy-deep);}
+.tbtn.ghost{background:var(--paper-deep); color:var(--ink);}
+.tbtn.ghost:hover{background:var(--line);}
+input[type=file]{display:none;}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed; bottom:78px; left:50%; transform:translateX(-50%) translateY(10px);
+  background:var(--ink); color:#fff; padding:9px 16px; border-radius:999px; font-size:12.5px;
+  opacity:0; transition:opacity .2s, transform .2s; pointer-events:none; z-index:60;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* ===== Print panel ===== */
+.printpanel{
+  position:fixed; right:14px; bottom:64px; width:240px; background:#fff;
+  border:1px solid var(--line); border-radius:10px; box-shadow:0 10px 30px -12px rgba(0,0,0,.4);
+  padding:14px; z-index:60;
+}
+.pp-title{font-family:var(--serif); font-weight:700; font-size:14px; margin-bottom:8px;}
+.pp-streams{display:flex; flex-direction:column; gap:6px; margin-bottom:8px; max-height:160px; overflow-y:auto;}
+.pp-streams label{display:flex; align-items:center; gap:7px; font-size:13px; cursor:pointer;}
+.pp-all{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--navy);
+  border-top:1px dashed var(--line); padding-top:8px; margin-bottom:10px; cursor:pointer;}
+.pp-daterange{
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  border-top:1px dashed var(--line); padding-top:8px; margin-bottom:10px;
+}
+.pp-daterange-item{
+  display:flex; flex-direction:column; gap:2px; font-size:10.5px; color:var(--ink-soft);
+  font-weight:600; flex:1 1 90px;
+}
+.pp-daterange-item input{
+  border:1px solid var(--line); border-radius:6px; padding:5px 6px; font-size:12px; font-family:var(--sans);
+}
+.pp-semesterbtn{
+  flex:1 1 100%; border:1px dashed var(--gold); background:#FFF8EA; color:var(--maroon-deep);
+  border-radius:6px; padding:6px 8px; font-size:12px; font-weight:600; cursor:pointer;
+}
+.pp-semesterbtn:hover{background:#FCEBC4;}
+.pp-actions{display:flex; gap:8px; justify-content:flex-end;}
+.pp-format{
+  display:flex; flex-direction:column; gap:5px; margin-bottom:10px;
+  border-top:1px dashed var(--line); padding-top:8px;
+}
+.pp-format label{display:flex; align-items:center; gap:7px; font-size:12.5px; cursor:pointer;}
+
+.empty-hint{font-size:11.5px; color:var(--ink-soft); text-align:center; margin-top:6px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="seal">GFGC</div>
+    <div>
+      <h1>Work Diary</h1>
+      <div class="sub" id="collegeNameLabel">Government First Grade College, Chamarajanagar</div>
+      <div class="yearline" id="yearLabel">2026–27</div>
+    </div>
+  </div>
+</div>
+
+<div class="profile">
+  <div class="field">
+    <label>Name</label>
+    <input id="pName" type="text" placeholder="Faculty name">
+  </div>
+  <div class="field">
+    <label>Designation</label>
+    <input id="pDesig" type="text" placeholder="Designation">
+  </div>
+  <div class="field">
+    <label>Department</label>
+    <input id="pDept" type="text" placeholder="Department">
+  </div>
+  <div class="field">
+    <label>Stream / Class</label>
+    <select id="streamSelect" style="border:none; outline:none; width:100%; font-size:14.5px; font-family:'Lora',Georgia,serif; font-weight:600; color:#241F18; background:transparent;"></select>
+  </div>
+</div>
+
+<div class="weeknav">
+  <button class="iconbtn" id="settingsBtn" title="Academic year &amp; semester settings">⚙</button>
+  <button class="iconbtn" id="prevWeek" title="Previous week">‹</button>
+  <div class="weeklabel">
+    <span id="weekRangeLabel">—</span>
+    <small id="weekYearLabel"></small>
+  </div>
+  <button class="pillbtn" id="todayBtn">This week</button>
+  <button class="iconbtn" id="nextWeek" title="Next week">›</button>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="dayTabs"></div>
+</div>
+
+<div class="card">
+  <div class="sheet">
+
+    <div class="sheet-head">
+      <h2 id="dayTitle">MONDAY</h2>
+      <div class="datefield">
+        <label class="empty-hint" style="margin:0;">Date</label>
+        <input type="date" id="dayDate">
+      </div>
+    </div>
+
+    <div class="quickfill">
+      <span class="qf-label">Mark whole day as:</span>
+      <button class="qf-chip" data-reason="Holiday">Holiday</button>
+      <button class="qf-chip" data-reason="Staff Meeting">Meeting</button>
+      <button class="qf-chip" data-reason="On Official Tour / Duty">Tour</button>
+      <input type="text" id="qfCustom" placeholder="Other reason…">
+      <button class="qf-apply" id="qfApplyBtn">Apply</button>
+      <button class="qf-clear" id="qfClearBtn">Clear day</button>
+    </div>
+
+    <table class="diary">
+      <thead>
+        <tr>
+          <th class="col-period">Period</th>
+          <th class="col-class">Class / Semester</th>
+          <th>Description of Work Done</th>
+          <th class="col-remarks">Remarks</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="rowsBody"></tbody>
+    </table>
+
+    <div class="addrow">
+      <button id="addRowBtn">+ Add period row</button>
+      <button id="mergeRowsBtn" title="Fill the Class &amp; Description for the first period only, leave the following periods blank, then tap this to combine them into one row">🧩 Merge continued periods</button>
+      <button id="undoDeleteBtn" hidden>↺ Undo</button>
+    </div>
+
+    <div class="signblock">
+      <div class="signbox">
+        <label>HOD Verification</label>
+        <div class="signrow">
+          <select class="hodstatus" id="hodStatus">
+            <option value="pending">Pending</option>
+            <option value="verified">Verified</option>
+          </select>
+          <input type="text" id="hodName" placeholder="HOD name / sign here">
+        </div>
+      </div>
+      <div class="signbox">
+        <label>Faculty Signature</label>
+        <div class="signrow">
+          <input type="text" id="facultySign" placeholder="Sign here">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="left">
+    <span class="save-status"><span class="dot" id="saveDot"></span><span id="saveText">Saved</span></span>
+  </div>
+  <div class="left">
+    <button class="tbtn ghost" id="installBtn" hidden>📲 Install App</button>
+    <button class="tbtn ghost" id="exportBtn">⬇ Backup</button>
+    <input type="file" id="importInput" accept="application/json">
+    <button class="tbtn ghost" id="importBtn">⬆ Restore</button>
+    <button class="tbtn primary" id="printBtn">📄 Export PDF / Word</button>
+  </div>
+</div>
+
+<div class="printpanel" id="settingsPanel" hidden style="left:14px; right:auto;">
+  <div class="pp-title">Academic Year &amp; Semester</div>
+  <div class="field" style="margin-bottom:8px;">
+    <label>College Name</label>
+    <input type="text" id="setCollegeName" placeholder="e.g. Government First Grade College, Chamarajanagar">
+  </div>
+  <div class="field" style="margin-bottom:8px;">
+    <label>Academic Year</label>
+    <input type="text" id="setAcademicYear" placeholder="e.g. 2026-27">
+  </div>
+  <div class="field" style="margin-bottom:8px;">
+    <label>Semester</label>
+    <select id="setSemester" style="border:none; outline:none; width:100%; font-size:14px; background:transparent; font-family:'Lora',Georgia,serif; font-weight:600;">
+      <option value="ODD">ODD Semester</option>
+      <option value="EVEN">EVEN Semester</option>
+    </select>
+  </div>
+  <div class="field" style="margin-bottom:10px;">
+    <label>Semester start date (first day of classes)</label>
+    <input type="date" id="setSemesterStart">
+  </div>
+  <div class="pp-actions">
+    <button class="tbtn primary" id="settingsClose">Done</button>
+  </div>
+</div>
+
+<div class="printpanel" id="printPanel" hidden>
+  <div class="pp-title">Export diary — by stream</div>
+  <div class="pp-streams" id="ppStreams"></div>
+  <label class="pp-all"><input type="checkbox" id="ppAllStreams"> All streams</label>
+  <div class="pp-daterange">
+    <label class="pp-daterange-item">From<input type="date" id="ppFromDate"></label>
+    <label class="pp-daterange-item">To<input type="date" id="ppToDate"></label>
+    <button class="pp-semesterbtn" id="ppWholeSemester" type="button">📚 Whole semester so far</button>
+  </div>
+  <div class="pp-format">
+    <label><input type="radio" name="ppFormat" value="pdf" checked> PDF (.pdf, A4)</label>
+    <label><input type="radio" name="ppFormat" value="docx"> Word (.docx, A4)</label>
+  </div>
+  <div class="pp-actions">
+    <button class="tbtn ghost" id="ppCancel">Cancel</button>
+    <button class="tbtn primary" id="ppGo">Generate</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Constants ---------- */
+  var DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var DEFAULT_PERIODS = ["09:00 - 10:00","10:00 - 11:00","11:00 - 12:00","12:00 - 01:00","01:30 - 02:30","02:30 - 03:30","03:30 - 04:30","04:30 - 05:30"];
+  var STREAMS = [
+    {key:"bsc", label:"B.Sc."},
+    {key:"bca", label:"B.C.A."},
+    {key:"ba", label:"B.A."},
+    {key:"bcom", label:"B.Com."},
+    {key:"bba", label:"B.B.A."},
+    {key:"ma", label:"M.A."},
+    {key:"mcom", label:"M.Com."}
+  ];
+  var LS_PROFILE = "wd_profile_v1";
+  var LS_WEEK_PREFIX = "wd_week_v1_";
+  var LS_STREAM = "wd_stream_v1";
+  var LS_TEMPLATE = "wd_classtemplate_v1";
+  var LS_SETTINGS = "wd_settings_v1";
+
+  /* ---------- State ---------- */
+  var state = {
+    weekStart: getMonday(new Date()),
+    activeDay: 0,
+    stream: localStorage.getItem(LS_STREAM) || "bsc",
+    week: null,
+    dirty: false,
+    lastSnapshot: null
+  };
+
+  /* ---------- Date helpers ---------- */
+  function getMonday(d){
+    var date = new Date(d);
+    var day = date.getDay();
+    var diff = (day === 0 ? -6 : 1 - day);
+    date.setDate(date.getDate() + diff);
+    date.setHours(0,0,0,0);
+    return date;
+  }
+  function addDays(d, n){
+    var date = new Date(d);
+    date.setDate(date.getDate() + n);
+    return date;
+  }
+  function isoDate(d){
+    var y = d.getFullYear(), m = ("0"+(d.getMonth()+1)).slice(-2), day = ("0"+d.getDate()).slice(-2);
+    return y+"-"+m+"-"+day;
+  }
+  function prettyDate(d){
+    return d.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+  }
+  function flattenDayRange(fromDate, toDate){
+    var list = [];
+    var d = new Date(fromDate);
+    while(d <= toDate){
+      var dow = d.getDay(); // 0=Sun .. 6=Sat
+      if(dow !== 0){
+        list.push({ dayName: DAYS[dow-1], date: new Date(d) });
+      }
+      d = addDays(d, 1);
+    }
+    return list;
+  }
+  function chunkArray(arr, size){
+    var out = [];
+    for(var i=0; i<arr.length; i += size){ out.push(arr.slice(i, i+size)); }
+    return out;
+  }
+  function weekKey(weekStart, streamKey){
+    streamKey = streamKey || state.stream;
+    return LS_WEEK_PREFIX + streamKey + "_" + isoDate(weekStart);
+  }
+  function academicYearLabel(d){
+    var y = d.getFullYear(), m = d.getMonth();
+    if(m >= 5){ return y + "–" + String(y+1).slice(-2); }
+    return (y-1) + "–" + String(y).slice(-2);
+  }
+
+  /* ---------- Persistence ---------- */
+  function loadProfile(){
+    try{
+      var raw = localStorage.getItem(LS_PROFILE);
+      if(raw) return JSON.parse(raw);
+    }catch(e){}
+    return { name:"Lokesh G. N.", desig:"Assistant Professor", dept:"Physics" };
+  }
+  function saveProfile(p){
+    localStorage.setItem(LS_PROFILE, JSON.stringify(p));
+  }
+
+  var DEFAULT_COLLEGE_NAME = "Government First Grade College, Chamarajanagar";
+
+  function loadSettings(){
+    try{
+      var raw = localStorage.getItem(LS_SETTINGS);
+      if(raw) return JSON.parse(raw);
+    }catch(e){}
+    return { collegeName:"", academicYear:"", semester:"ODD", semesterStart:"" };
+  }
+  function saveSettings(s){
+    localStorage.setItem(LS_SETTINGS, JSON.stringify(s));
+  }
+  function effectiveAcademicYear(){
+    var s = loadSettings();
+    return (s.academicYear && s.academicYear.trim()) ? s.academicYear.trim() : academicYearLabel(state.weekStart);
+  }
+  function effectiveCollegeName(){
+    var s = loadSettings();
+    return (s.collegeName && s.collegeName.trim()) ? s.collegeName.trim() : DEFAULT_COLLEGE_NAME;
+  }
+  function semesterLabel(){
+    var s = loadSettings();
+    return (s.semester === "EVEN") ? "EVEN" : "ODD";
+  }
+
+  /* ---------- Class-repeat template (carry class/semester names to future weeks) ---------- */
+  function loadTemplateMap(){
+    try{ return JSON.parse(localStorage.getItem(LS_TEMPLATE)) || {}; }catch(e){ return {}; }
+  }
+  function saveTemplateMap(map){ localStorage.setItem(LS_TEMPLATE, JSON.stringify(map)); }
+  function templateKey(streamKey, day, period){ return streamKey + "|" + day + "|" + period; }
+  function getTemplateClass(streamKey, day, period){
+    var map = loadTemplateMap();
+    var k = templateKey(streamKey, day, period);
+    return map.hasOwnProperty(k) ? map[k] : null;
+  }
+  function isTemplatePinned(streamKey, day, period){
+    var map = loadTemplateMap();
+    return map.hasOwnProperty(templateKey(streamKey, day, period));
+  }
+  function setTemplateClass(streamKey, day, period, value){
+    var map = loadTemplateMap();
+    map[templateKey(streamKey, day, period)] = value;
+    saveTemplateMap(map);
+  }
+  function removeTemplateClass(streamKey, day, period){
+    var map = loadTemplateMap();
+    delete map[templateKey(streamKey, day, period)];
+    saveTemplateMap(map);
+  }
+
+  function blankDay(day, streamKey){
+    streamKey = streamKey || state.stream;
+    return {
+      rows: DEFAULT_PERIODS.map(function(p){
+        var tmpl = getTemplateClass(streamKey, day, p);
+        return {period:p, cls:"", desc: tmpl || "", remarks:""};
+      }),
+      wholeDay:"",
+      facultySign:"",
+      hodStatus:"pending", hodName:""
+    };
+  }
+  function blankWeek(streamKey){
+    var w = {};
+    DAYS.forEach(function(d){ w[d] = blankDay(d, streamKey); });
+    return w;
+  }
+  function loadWeek(weekStart, streamKey){
+    streamKey = streamKey || state.stream;
+    try{
+      var raw = localStorage.getItem(weekKey(weekStart, streamKey));
+      if(raw){
+        var parsed = JSON.parse(raw);
+        DAYS.forEach(function(d){
+          if(!parsed[d]) parsed[d] = blankDay(d, streamKey);
+          if(parsed[d].wholeDay === undefined) parsed[d].wholeDay = "";
+        });
+        return parsed;
+      }
+    }catch(e){}
+    return blankWeek(streamKey);
+  }
+  function saveWeek(){
+    localStorage.setItem(weekKey(state.weekStart, state.stream), JSON.stringify(state.week));
+    state.dirty = false;
+    renderSaveStatus();
+  }
+  var saveTimer = null;
+  function scheduleSave(){
+    state.dirty = true;
+    renderSaveStatus();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveWeek, 500);
+  }
+
+  /* ---------- Rendering ---------- */
+  var els = {};
+  ["pName","pDesig","pDept","streamSelect","prevWeek","nextWeek","todayBtn","weekRangeLabel","weekYearLabel",
+   "dayTabs","dayTitle","dayDate","rowsBody","addRowBtn","mergeRowsBtn","undoDeleteBtn","facultySign",
+   "hodStatus","hodName","saveDot","saveText","exportBtn","importBtn","importInput",
+   "printBtn","toast","yearLabel","qfCustom","qfApplyBtn","qfClearBtn","installBtn",
+   "printPanel","ppStreams","ppAllStreams","ppCancel","ppGo","ppFromDate","ppToDate","ppWholeSemester",
+   "settingsBtn","settingsPanel","settingsClose","setCollegeName","setAcademicYear","setSemester","setSemesterStart",
+   "collegeNameLabel"
+  ].forEach(function(id){ els[id] = document.getElementById(id); });
+
+  function renderProfile(){
+    var p = loadProfile();
+    els.pName.value = p.name; els.pDesig.value = p.desig; els.pDept.value = p.dept;
+    if(!els.streamSelect.options.length){
+      STREAMS.forEach(function(s){
+        var opt = document.createElement("option");
+        opt.value = s.key; opt.textContent = s.label;
+        els.streamSelect.appendChild(opt);
+      });
+    }
+    els.streamSelect.value = state.stream;
+  }
+
+  function renderCollegeName(){
+    els.collegeNameLabel.textContent = effectiveCollegeName();
+  }
+
+  function renderWeekNav(){
+    var start = state.weekStart, end = addDays(start,5);
+    els.weekRangeLabel.textContent = prettyDate(start) + " – " + prettyDate(end);
+    els.weekYearLabel.textContent = "Week of " + effectiveAcademicYear() + " (" + semesterLabel() + " Sem)";
+    els.yearLabel.textContent = effectiveAcademicYear();
+  }
+
+  function renderTabs(){
+    els.dayTabs.innerHTML = "";
+    DAYS.forEach(function(d, i){
+      var date = addDays(state.weekStart, i);
+      var tab = document.createElement("div");
+      tab.className = "tab" + (i === state.activeDay ? " active" : "");
+      var dayData = state.week[d];
+      if(dayData.facultySign){ tab.className += " signed"; }
+      var sub = dayData.wholeDay
+        ? escHtml(dayData.wholeDay.length > 10 ? dayData.wholeDay.slice(0,9)+"…" : dayData.wholeDay)
+        : (date.getDate() + " " + date.toLocaleDateString('en-IN',{month:'short'}));
+      tab.innerHTML = d.slice(0,3).toUpperCase() + "<small>" + sub + "</small>";
+      tab.addEventListener("click", function(){ switchDay(i); });
+      els.dayTabs.appendChild(tab);
+    });
+  }
+
+  function renderDay(){
+    var d = DAYS[state.activeDay];
+    var data = state.week[d];
+    var date = addDays(state.weekStart, state.activeDay);
+
+    els.dayTitle.textContent = d.toUpperCase();
+    els.dayDate.value = isoDate(date);
+
+    els.rowsBody.innerHTML = "";
+
+    if(data.wholeDay){
+      var mtr = document.createElement("tr");
+      mtr.innerHTML =
+        '<td colspan="4" class="wholedaycell">'+
+          '<div class="wholedaywrap">'+
+            '<input type="text" id="wholeDayInput" value="'+escAttr(data.wholeDay)+'" placeholder="Reason (Holiday, Meeting, Tour…)">'+
+            '<button id="unmergeBtn" type="button">Edit periods individually</button>'+
+          '</div>'+
+        '</td><td></td>';
+      els.rowsBody.appendChild(mtr);
+      document.getElementById("wholeDayInput").addEventListener("input", function(e){
+        state.week[d].wholeDay = e.target.value;
+        scheduleSave();
+        renderTabs();
+      });
+      document.getElementById("unmergeBtn").addEventListener("click", function(){
+        state.week[d].wholeDay = "";
+        scheduleSave();
+        renderDay();
+      });
+    } else {
+      data.rows.forEach(function(row, idx){
+        var pinned = isTemplatePinned(state.stream, d, row.period);
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          '<td><input type="text" data-f="period" data-i="'+idx+'" value="'+escAttr(row.period)+'"></td>'+
+          '<td><input type="text" data-f="cls" data-i="'+idx+'" value="'+escAttr(row.cls)+'" placeholder="e.g. V Sem B.Sc"></td>'+
+          '<td><div class="descwrap">'+
+            '<textarea rows="1" data-f="desc" data-i="'+idx+'" placeholder="Work done / topic covered">'+escHtml(row.desc)+'</textarea>'+
+            '<button class="pinbtn'+(pinned?' pinned':'')+'" data-i="'+idx+'" title="'+(pinned ? "Stop repeating this description every week" : "Repeat this description every week")+'">📌</button>'+
+          '</div></td>'+
+          '<td><input type="text" data-f="remarks" data-i="'+idx+'" value="'+escAttr(row.remarks)+'"></td>'+
+          '<td><button class="rowdel" data-i="'+idx+'" title="Remove row">✕</button></td>';
+        els.rowsBody.appendChild(tr);
+      });
+    }
+
+    els.facultySign.value = data.facultySign || "";
+    els.hodStatus.value = data.hodStatus || "pending";
+    els.hodName.value = data.hodName || "";
+
+    els.undoDeleteBtn.hidden = !state.lastSnapshot;
+    els.mergeRowsBtn.hidden = !!data.wholeDay;
+  }
+
+  function renderSaveStatus(){
+    els.saveDot.className = "dot" + (state.dirty ? " dirty" : "");
+    els.saveText.textContent = state.dirty ? "Saving…" : "All changes saved";
+  }
+
+  function escHtml(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function escAttr(s){ return escHtml(s).replace(/"/g,"&quot;"); }
+
+  function renderAll(){
+    renderWeekNav();
+    renderTabs();
+    renderDay();
+  }
+
+  /* ---------- Actions ---------- */
+  function switchDay(i){
+    state.activeDay = i;
+    renderTabs();
+    renderDay();
+  }
+
+  function gotoWeek(weekStart){
+    state.weekStart = getMonday(weekStart);
+    state.week = loadWeek(state.weekStart);
+    state.lastSnapshot = null;
+    renderAll();
+  }
+
+  function snapshotBeforeChange(d){
+    state.lastSnapshot = { day:d, rows: JSON.parse(JSON.stringify(state.week[d].rows)) };
+  }
+  function restoreSnapshot(){
+    if(!state.lastSnapshot) return;
+    var s = state.lastSnapshot;
+    state.week[s.day].rows = s.rows;
+    state.lastSnapshot = null;
+    state.activeDay = DAYS.indexOf(s.day);
+    scheduleSave();
+    renderTabs();
+    renderDay();
+    showToast("Restored");
+  }
+
+  function addRow(){
+    var d = DAYS[state.activeDay];
+    state.week[d].rows.push({period:"", cls:"", desc:"", remarks:""});
+    scheduleSave();
+    renderDay();
+  }
+  function removeRow(idx){
+    var d = DAYS[state.activeDay];
+    snapshotBeforeChange(d);
+    state.week[d].rows.splice(idx,1);
+    scheduleSave();
+    renderDay();
+    showToast("Period row removed — tap Undo to restore");
+  }
+
+  function mergeRowsInPlace(){
+    var d = DAYS[state.activeDay];
+    var current = state.week[d].rows;
+    var merged = mergeContinuousRows(current);
+    if(merged.length === current.length){
+      showToast("Nothing to merge — leave the following periods blank to continue a class");
+      return;
+    }
+    snapshotBeforeChange(d);
+    state.week[d].rows = merged;
+    scheduleSave();
+    renderDay();
+    showToast("Merged into " + merged.length + " row" + (merged.length === 1 ? "" : "s") + " — tap Undo to revert");
+  }
+
+  function applyWholeDay(reason){
+    var d = DAYS[state.activeDay];
+    state.week[d].wholeDay = reason;
+    scheduleSave();
+    renderDay();
+    renderTabs();
+    showToast('Marked whole day as "' + reason + '"');
+  }
+  function clearDay(){
+    var d = DAYS[state.activeDay];
+    state.week[d].wholeDay = "";
+    state.week[d].rows.forEach(function(r){ r.cls = ""; r.desc = ""; r.remarks = ""; });
+    scheduleSave();
+    renderDay();
+    renderTabs();
+    showToast("Day cleared");
+  }
+
+  function showToast(msg){
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(els.toast._t);
+    els.toast._t = setTimeout(function(){ els.toast.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- Events ---------- */
+  els.prevWeek.addEventListener("click", function(){ gotoWeek(addDays(state.weekStart, -7)); });
+  els.nextWeek.addEventListener("click", function(){ gotoWeek(addDays(state.weekStart, 7)); });
+  els.todayBtn.addEventListener("click", function(){ gotoWeek(new Date()); });
+
+  els.streamSelect.addEventListener("change", function(){
+    state.stream = els.streamSelect.value;
+    localStorage.setItem(LS_STREAM, state.stream);
+    state.activeDay = 0;
+    state.week = loadWeek(state.weekStart);
+    state.lastSnapshot = null;
+    renderAll();
+  });
+
+  function openSettingsPanel(){
+    var s = loadSettings();
+    els.setCollegeName.value = s.collegeName || DEFAULT_COLLEGE_NAME;
+    els.setAcademicYear.value = s.academicYear || academicYearLabel(state.weekStart);
+    els.setSemester.value = s.semester || "ODD";
+    els.setSemesterStart.value = s.semesterStart || "";
+    els.settingsPanel.hidden = false;
+  }
+  function saveSettingsFromForm(){
+    saveSettings({
+      collegeName: els.setCollegeName.value,
+      academicYear: els.setAcademicYear.value,
+      semester: els.setSemester.value,
+      semesterStart: els.setSemesterStart.value
+    });
+    renderWeekNav();
+    renderCollegeName();
+  }
+  els.settingsBtn.addEventListener("click", function(){
+    if(els.settingsPanel.hidden){ openSettingsPanel(); } else { els.settingsPanel.hidden = true; }
+  });
+  els.settingsClose.addEventListener("click", function(){
+    saveSettingsFromForm();
+    els.settingsPanel.hidden = true;
+    showToast("Saved");
+  });
+  [els.setCollegeName, els.setAcademicYear, els.setSemester, els.setSemesterStart].forEach(function(inp){
+    inp.addEventListener("change", saveSettingsFromForm);
+  });
+
+  [els.pName, els.pDesig, els.pDept].forEach(function(inp){
+    inp.addEventListener("input", function(){
+      saveProfile({ name: els.pName.value, desig: els.pDesig.value, dept: els.pDept.value });
+      renderDay();
+    });
+  });
+
+  els.dayDate.addEventListener("change", function(){
+    // Allow overriding the date without shifting the week; informational only.
+  });
+
+  els.rowsBody.addEventListener("input", function(e){
+    var t = e.target;
+    var f = t.getAttribute("data-f");
+    var i = parseInt(t.getAttribute("data-i"),10);
+    if(f == null) return;
+    var d = DAYS[state.activeDay];
+    var row = state.week[d].rows[i];
+    row[f] = t.value;
+    if(f === "desc" && isTemplatePinned(state.stream, d, row.period)){
+      setTemplateClass(state.stream, d, row.period, row.desc);
+    }
+    scheduleSave();
+  });
+  els.rowsBody.addEventListener("click", function(e){
+    var t = e.target;
+    if(t.classList.contains("rowdel")){
+      removeRow(parseInt(t.getAttribute("data-i"),10));
+    } else if(t.classList.contains("pinbtn")){
+      var idx = parseInt(t.getAttribute("data-i"),10);
+      var d = DAYS[state.activeDay];
+      var row = state.week[d].rows[idx];
+      var pinned = isTemplatePinned(state.stream, d, row.period);
+      if(pinned){
+        removeTemplateClass(state.stream, d, row.period);
+        showToast("Stopped repeating this description in future weeks");
+      } else {
+        setTemplateClass(state.stream, d, row.period, row.desc);
+        showToast('Will repeat "' + (row.desc || "(blank)") + '" every week');
+      }
+      renderDay();
+    }
+  });
+
+  els.addRowBtn.addEventListener("click", addRow);
+  els.mergeRowsBtn.addEventListener("click", mergeRowsInPlace);
+  els.undoDeleteBtn.addEventListener("click", restoreSnapshot);
+
+  document.querySelectorAll(".qf-chip").forEach(function(btn){
+    btn.addEventListener("click", function(){ applyWholeDay(btn.getAttribute("data-reason")); });
+  });
+  els.qfApplyBtn.addEventListener("click", function(){
+    var v = els.qfCustom.value.trim();
+    if(!v){ showToast("Type a reason first"); return; }
+    applyWholeDay(v);
+    els.qfCustom.value = "";
+  });
+  els.qfClearBtn.addEventListener("click", clearDay);
+
+  els.facultySign.addEventListener("input", function(){
+    var d = DAYS[state.activeDay];
+    state.week[d].facultySign = els.facultySign.value;
+    scheduleSave();
+    renderTabs();
+  });
+  els.hodStatus.addEventListener("change", function(){
+    var d = DAYS[state.activeDay];
+    state.week[d].hodStatus = els.hodStatus.value;
+    scheduleSave();
+  });
+  els.hodName.addEventListener("input", function(){
+    var d = DAYS[state.activeDay];
+    state.week[d].hodName = els.hodName.value;
+    scheduleSave();
+  });
+
+  function populatePrintPanel(){
+    els.ppStreams.innerHTML = "";
+    STREAMS.forEach(function(s){
+      var label = document.createElement("label");
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.value = s.key; cb.className = "pp-stream-cb";
+      cb.checked = (s.key === state.stream);
+      label.appendChild(cb);
+      label.appendChild(document.createTextNode(" " + s.label));
+      els.ppStreams.appendChild(label);
+    });
+    els.ppAllStreams.checked = false;
+    els.ppFromDate.value = isoDate(state.weekStart);
+    els.ppToDate.value = isoDate(addDays(state.weekStart, 5));
+  }
+
+  els.printBtn.addEventListener("click", function(){
+    populatePrintPanel();
+    els.printPanel.hidden = false;
+  });
+  els.ppCancel.addEventListener("click", function(){ els.printPanel.hidden = true; });
+  els.ppAllStreams.addEventListener("change", function(){
+    var checked = els.ppAllStreams.checked;
+    els.ppStreams.querySelectorAll(".pp-stream-cb").forEach(function(cb){
+      cb.checked = checked; cb.disabled = checked;
+    });
+  });
+  els.ppWholeSemester.addEventListener("click", function(){
+    var s = loadSettings();
+    if(!s.semesterStart){
+      showToast("Set the semester start date first (⚙ button)");
+      return;
+    }
+    els.ppFromDate.value = s.semesterStart;
+    els.ppToDate.value = isoDate(new Date());
+  });
+  els.ppGo.addEventListener("click", function(){
+    var keys = Array.prototype.slice.call(els.ppStreams.querySelectorAll(".pp-stream-cb"))
+      .filter(function(cb){ return cb.checked; })
+      .map(function(cb){ return cb.value; });
+    if(!keys.length){ showToast("Pick at least one stream"); return; }
+    if(!els.ppFromDate.value || !els.ppToDate.value){ showToast("Pick a From and To date"); return; }
+    var fromDate = new Date(els.ppFromDate.value + "T00:00:00");
+    var toDate = new Date(els.ppToDate.value + "T00:00:00");
+    if(toDate < fromDate){ showToast("'To' date is before 'From' date"); return; }
+    var format = document.querySelector('input[name="ppFormat"]:checked').value;
+    els.printPanel.hidden = true;
+    // Flush any pending debounced autosave so the freshest edits (typed seconds ago) are included.
+    clearTimeout(saveTimer);
+    if(state.dirty) saveWeek();
+    if(format === "docx"){
+      showToast("Preparing Word document…");
+      exportDocxDiary(keys, fromDate, toDate).catch(function(err){
+        console.error(err);
+        showToast("Could not create the Word file (needs internet, once)");
+      });
+    } else {
+      showToast("Preparing PDF…");
+      generatePdfDiary(keys, fromDate, toDate).catch(function(err){
+        console.error(err);
+        showToast("Could not create the PDF (needs internet, once)");
+      });
+    }
+  });
+
+  /* ---------- Merge periods: combine a filled period with the blank ones left after it (continuation), or with identically-filled repeats ---------- */
+  function parsePeriodStart(p){ var parts = (p||"").split(" - "); return parts[0] ? parts[0].trim() : ""; }
+  function parsePeriodEnd(p){ var parts = (p||"").split(" - "); return parts[1] ? parts[1].trim() : parsePeriodStart(p); }
+  function isBlankRow(r){
+    return !(r.cls||"").trim() && !(r.desc||"").trim() && !(r.remarks||"").trim();
+  }
+
+  function mergeContinuousRows(rows){
+    var result = [];
+    var i = 0;
+    while(i < rows.length){
+      var first = rows[i];
+      if(isBlankRow(first)){
+        // Nothing earlier to extend — leave a leading/standalone blank period as-is.
+        result.push(first);
+        i++;
+        continue;
+      }
+      var firstCls = (first.cls||"").trim(), firstDesc = (first.desc||"").trim();
+      var run = [first];
+      var j = i + 1;
+      while(j < rows.length){
+        var r = rows[j];
+        var rCls = (r.cls||"").trim(), rDesc = (r.desc||"").trim();
+        var continues = isBlankRow(r) || (rCls === firstCls && rDesc === firstDesc);
+        if(continues){ run.push(r); j++; } else break;
+      }
+      if(run.length > 1){
+        var last = run[run.length-1];
+        var periodTxt = parsePeriodStart(first.period) + " - " + parsePeriodEnd(last.period);
+        var remarksSet = [];
+        run.forEach(function(r){
+          var rt = (r.remarks||"").trim();
+          if(rt && remarksSet.indexOf(rt) === -1) remarksSet.push(rt);
+        });
+        result.push({ period: periodTxt, cls: first.cls, desc: first.desc, remarks: remarksSet.join("; ") });
+      } else {
+        result.push(first);
+      }
+      i = j;
+    }
+    return result;
+  }
+
+  /* ---------- True PDF generation (direct download, no browser print dialog, no plugin dependency) ---------- */
+  var _pdfLibPromise = null;
+  function loadPdfLib(){
+    if(!_pdfLibPromise){
+      _pdfLibPromise = import("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm").then(function(mod){ return mod.jsPDF; });
+    }
+    return _pdfLibPromise;
+  }
+
+  async function generatePdfDiary(streamKeys, fromDate, toDate){
+    var jsPDF = await loadPdfLib();
+    var profile = loadProfile();
+
+    var doc = new jsPDF({ unit:"mm", format:"a4" });
+    var pageW = 210, pageH = 297, marginX = 12, marginTop = 14, marginBottom = 14;
+    var y = marginTop;
+
+    function drawGnlStamp(){
+      var stampW = 9, stampH = 4;
+      var sx = pageW - 6 - stampW, sy = 3;
+      doc.setDrawColor(170,170,170);
+      doc.setLineWidth(0.2);
+      doc.rect(sx, sy, stampW, stampH);
+      doc.setFont("helvetica","bold"); doc.setFontSize(5); doc.setTextColor(140,140,140);
+      doc.text("GNL", sx + stampW/2, sy + stampH*0.72, {align:"center"});
+    }
+
+    function drawLetterhead(){
+      var boxH = 22;
+      doc.setFillColor(234,241,248);
+      doc.setDrawColor(185,205,224);
+      doc.roundedRect(marginX, y, pageW - 2*marginX, boxH, 2, 2, "FD");
+      doc.setFont("times","bold"); doc.setFontSize(13); doc.setTextColor(20,20,20);
+      doc.text("WORK DIARY: " + effectiveAcademicYear() + " (" + semesterLabel() + " SEM)", pageW/2, y+7, {align:"center"});
+      doc.setFont("times","normal"); doc.setFontSize(9); doc.setTextColor(90,90,90);
+      doc.text(effectiveCollegeName(), pageW/2, y+12, {align:"center"});
+      doc.setFontSize(8); doc.setTextColor(40,40,40);
+      var info = "Name: " + profile.name + "   Designation: " + profile.desig + "   Department: " + profile.dept;
+      var lines = doc.splitTextToSize(info, pageW - 2*marginX - 6);
+      doc.text(lines, pageW/2, y+18, {align:"center"});
+      y += boxH + 4;
+    }
+
+    function drawStreamBanner(label){
+      doc.setFillColor(239,239,239);
+      doc.rect(marginX, y, pageW - 2*marginX, 7, "F");
+      doc.setFillColor(92,130,168);
+      doc.rect(marginX, y, 1.2, 7, "F");
+      doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.setTextColor(20,20,20);
+      doc.text("Stream: " + label, marginX + 3, y+5);
+      y += 7 + 3;
+    }
+
+    // Manual table renderer — draws its own header/border/wrapped-text per cell and
+    // handles its own page overflow, with no external plugin dependency.
+    function drawTable(opts){
+      var pad = 1.3;
+      var fontSize = opts.fontSize || 7.5;
+      var lineH = fontSize * 0.3528 * 1.15;
+      var colWidths = opts.colWidths;
+      var x = opts.x, width = opts.width;
+
+      function wrapCell(text, colW){
+        return doc.splitTextToSize(String(text || ""), Math.max(colW - 2*pad, 4));
+      }
+      function drawHeaderRow(){
+        doc.setFont("helvetica","bold"); doc.setFontSize(7);
+        var rowH = lineH + 2*pad;
+        if(y + rowH > pageH - marginBottom){ doc.addPage(); y = marginTop; }
+        var cx = x;
+        doc.setDrawColor(0,0,0);
+        opts.head.forEach(function(label, ci){
+          doc.setFillColor(92,130,168);
+          doc.rect(cx, y, colWidths[ci], rowH, "FD");
+          doc.setTextColor(255,255,255);
+          doc.text(String(label).toUpperCase(), cx+pad, y+pad+lineH*0.78);
+          cx += colWidths[ci];
+        });
+        y += rowH;
+      }
+
+      drawHeaderRow();
+      doc.setFont("helvetica","normal"); doc.setFontSize(fontSize); doc.setTextColor(0,0,0);
+
+      opts.rows.forEach(function(row){
+        if(row.merged){
+          var wrapped = wrapCell(row.text, width);
+          var rowH = wrapped.length*lineH + 2*pad;
+          if(y + rowH > pageH - marginBottom){
+            doc.addPage(); y = marginTop; drawHeaderRow();
+            doc.setFont("helvetica","normal"); doc.setFontSize(fontSize); doc.setTextColor(0,0,0);
+          }
+          doc.setFont("helvetica","bold");
+          doc.rect(x, y, width, rowH);
+          doc.text(wrapped, x+width/2, y+pad+lineH*0.78, {align:"center"});
+          doc.setFont("helvetica","normal");
+          y += rowH;
+          return;
+        }
+        var cellsWrapped = row.cells.map(function(text, ci){ return wrapCell(text, colWidths[ci]); });
+        var maxLines = Math.max.apply(null, cellsWrapped.map(function(w){ return w.length || 1; }));
+        var rowH = maxLines*lineH + 2*pad;
+
+        if(y + rowH > pageH - marginBottom){
+          doc.addPage(); y = marginTop; drawHeaderRow();
+          doc.setFont("helvetica","normal"); doc.setFontSize(fontSize); doc.setTextColor(0,0,0);
+        }
+
+        var cx = x;
+        row.cells.forEach(function(text, ci){
+          doc.rect(cx, y, colWidths[ci], rowH);
+          doc.text(cellsWrapped[ci], cx+pad, y+pad+lineH*0.78);
+          cx += colWidths[ci];
+        });
+        y += rowH;
+      });
+    }
+
+    function drawDay(dayName, date, dayData){
+      if(y > pageH - marginBottom - 15){ doc.addPage(); y = marginTop; }
+      doc.setFont("helvetica","bold"); doc.setFontSize(9.5); doc.setTextColor(0,0,0);
+      doc.text(dayName.toUpperCase(), marginX, y+4);
+      doc.text(prettyDate(date), pageW - marginX, y+4, {align:"right"});
+      doc.setLineWidth(0.3); doc.line(marginX, y+5.5, pageW - marginX, y+5.5);
+      y += 7;
+
+      var width = pageW - 2*marginX;
+      var colWidths = [width*0.16, width*0.18, width*0.50, width*0.16];
+      var rows;
+      if(dayData.wholeDay){
+        rows = [{ merged:true, text: dayData.wholeDay }];
+      } else {
+        rows = dayData.rows.map(function(r){ return { cells:[r.period||"", r.cls||"", r.desc||"", r.remarks||""] }; });
+      }
+
+      drawTable({
+        x: marginX, y: y, width: width, colWidths: colWidths,
+        head: ["Period","Class/Sem","Description of Work Done","Remarks"],
+        rows: rows, fontSize: 7.5
+      });
+      y += 2;
+
+      var facultyLine = "Faculty Signature: " + (dayData.facultySign || "________________");
+      var hodLine = "HOD Verification: " + (dayData.hodStatus === "verified" ? ("Verified" + (dayData.hodName ? " — " + dayData.hodName : "")) : "________________");
+      doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(40,40,40);
+      doc.text(hodLine, marginX, y+3);
+      doc.text(facultyLine, pageW - marginX, y+3, {align:"right"});
+      y += 7;
+    }
+
+    var globalFirstPage = true;
+    streamKeys.forEach(function(sKey){
+      var streamLabel = STREAMS.filter(function(s){ return s.key === sKey; })[0].label;
+      var weekCache = {};
+      function getWeekData(date){
+        var wk = isoDate(getMonday(date));
+        if(!weekCache[wk]) weekCache[wk] = loadWeek(getMonday(date), sKey);
+        return weekCache[wk];
+      }
+      var flatDays = flattenDayRange(fromDate, toDate);
+      var chunks = chunkArray(flatDays, 3);
+      chunks.forEach(function(chunk, cIdx){
+        if(!globalFirstPage){ doc.addPage(); y = marginTop; }
+        if(globalFirstPage){ drawLetterhead(); drawGnlStamp(); }
+        if(streamKeys.length > 1 && cIdx === 0){ drawStreamBanner(streamLabel); }
+        chunk.forEach(function(entry){
+          var weekData = getWeekData(entry.date);
+          drawDay(entry.dayName, entry.date, weekData[entry.dayName]);
+        });
+        globalFirstPage = false;
+      });
+    });
+
+    doc.save("work-diary-" + isoDate(fromDate) + "_to_" + isoDate(toDate) + ".pdf");
+    showToast("PDF downloaded");
+  }
+
+  /* ---------- Word (.docx) export, A4 ---------- */
+  var _docxLibPromise = null;
+  function loadDocxLib(){
+    if(!_docxLibPromise){
+      _docxLibPromise = import("https://cdn.jsdelivr.net/npm/docx@9/+esm");
+    }
+    return _docxLibPromise;
+  }
+
+  function dayRowsToDocxTable(docx, dayData){
+    function headerCell(text, pct){
+      return new docx.TableCell({
+        width:{ size:pct, type:docx.WidthType.PERCENTAGE },
+        shading:{ fill:"5C82A8" },
+        children:[ new docx.Paragraph({ children:[ new docx.TextRun({ text:text, bold:true, color:"FFFFFF", size:18 }) ] }) ]
+      });
+    }
+    var headerRow = new docx.TableRow({
+      tableHeader:true,
+      children:[
+        headerCell("Period", 15),
+        headerCell("Class/Sem", 15),
+        headerCell("Description of Work Done", 55),
+        headerCell("Remarks", 15)
+      ]
+    });
+    var rows = [headerRow];
+    if(dayData.wholeDay){
+      rows.push(new docx.TableRow({ children:[
+        new docx.TableCell({
+          columnSpan:4,
+          children:[ new docx.Paragraph({ alignment:docx.AlignmentType.CENTER, children:[ new docx.TextRun({ text:dayData.wholeDay, bold:true, size:20 }) ] }) ]
+        })
+      ]}));
+    } else {
+      dayData.rows.forEach(function(r){
+        rows.push(new docx.TableRow({ children:[
+          new docx.TableCell({ children:[ new docx.Paragraph(r.period || "") ] }),
+          new docx.TableCell({ children:[ new docx.Paragraph(r.cls || "") ] }),
+          new docx.TableCell({ children:[ new docx.Paragraph(r.desc || "") ] }),
+          new docx.TableCell({ children:[ new docx.Paragraph(r.remarks || "") ] })
+        ]}));
+      });
+    }
+    return new docx.Table({ rows:rows, width:{ size:100, type:docx.WidthType.PERCENTAGE } });
+  }
+
+  function buildDayDocxChildren(docx, dayName, date, dayData, pageBreakBefore){
+    var children = [];
+    children.push(new docx.Paragraph({
+      pageBreakBefore: !!pageBreakBefore,
+      spacing:{ before:240, after:80 },
+      border:{ bottom:{ color:"000000", space:1, style:docx.BorderStyle.SINGLE, size:6 } },
+      children:[
+        new docx.TextRun({ text:dayName.toUpperCase(), bold:true, size:22 }),
+        new docx.TextRun({ text:"      " + prettyDate(date), size:18 })
+      ]
+    }));
+    children.push(dayRowsToDocxTable(docx, dayData));
+    var facultyLine = "Faculty Signature: " + (dayData.facultySign || "________________");
+    var hodLine = "HOD Verification: " + (dayData.hodStatus === "verified" ? ("Verified" + (dayData.hodName ? " — " + dayData.hodName : "")) : "________________");
+    children.push(new docx.Paragraph({
+      spacing:{ before:100, after:160 },
+      tabStops:[ { type:docx.TabStopType.RIGHT, position:9000 } ],
+      children:[
+        new docx.TextRun({ text:hodLine, size:18 }),
+        new docx.TextRun({ text:"\t" + facultyLine, size:18 })
+      ]
+    }));
+    return children;
+  }
+
+  async function exportDocxDiary(streamKeys, fromDate, toDate){
+    var docx = await loadDocxLib();
+    var profile = loadProfile();
+
+    var sections = streamKeys.map(function(sKey, sIdx){
+      var streamLabel = STREAMS.filter(function(s){ return s.key === sKey; })[0].label;
+      var children = [];
+      if(sIdx === 0){
+        children.push(new docx.Paragraph({
+          alignment:docx.AlignmentType.CENTER,
+          children:[ new docx.TextRun({ text:"WORK DIARY: " + effectiveAcademicYear() + " (" + semesterLabel() + " SEM)", bold:true, size:28 }) ]
+        }));
+        children.push(new docx.Paragraph({
+          alignment:docx.AlignmentType.CENTER,
+          children:[ new docx.TextRun({ text:effectiveCollegeName(), size:18, color:"5A5246" }) ]
+        }));
+        children.push(new docx.Paragraph({
+          spacing:{ after:200 },
+          border:{ bottom:{ color:"000000", space:1, style:docx.BorderStyle.SINGLE, size:6 } },
+          children:[ new docx.TextRun({
+            text:"Name: " + profile.name + "   |   Designation: " + profile.desig + "   |   Department: " + profile.dept +
+                 (streamKeys.length === 1 ? "   |   Stream: " + streamLabel : ""),
+            size:17
+          }) ]
+        }));
+      }
+      if(streamKeys.length > 1){
+        children.push(new docx.Paragraph({
+          spacing:{ after:160 },
+          shading:{ fill:"EFEFEF" },
+          children:[ new docx.TextRun({ text:"Stream: " + streamLabel, bold:true, size:18 }) ]
+        }));
+      }
+
+      var weekCache = {};
+      function getWeekData(date){
+        var wk = isoDate(getMonday(date));
+        if(!weekCache[wk]) weekCache[wk] = loadWeek(getMonday(date), sKey);
+        return weekCache[wk];
+      }
+      var flatDays = flattenDayRange(fromDate, toDate);
+      flatDays.forEach(function(entry, idx){
+        var weekData = getWeekData(entry.date);
+        var pageBreakBefore = (idx % 3 === 0 && idx !== 0);
+        children = children.concat(buildDayDocxChildren(docx, entry.dayName, entry.date, weekData[entry.dayName], pageBreakBefore));
+      });
+
+      var sectionDef = {
+        properties:{
+          page:{
+            size:{ width: docx.convertMillimetersToTwip(210), height: docx.convertMillimetersToTwip(297) },
+            margin:{
+              top: docx.convertMillimetersToTwip(15), bottom: docx.convertMillimetersToTwip(15),
+              left: docx.convertMillimetersToTwip(15), right: docx.convertMillimetersToTwip(15)
+            }
+          }
+        },
+        children: children
+      };
+      if(sIdx === 0){
+        sectionDef.properties.titlePage = true;
+        sectionDef.headers = {
+          first: new docx.Header({
+            children:[ new docx.Paragraph({
+              alignment: docx.AlignmentType.RIGHT,
+              spacing:{ after:0 },
+              children:[ new docx.TextRun({ text:"GNL", bold:true, size:12, color:"AAAAAA" }) ]
+            }) ]
+          })
+        };
+      }
+      return sectionDef;
+    });
+
+    var doc = new docx.Document({ sections: sections });
+    var blob = await docx.Packer.toBlob(doc);
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "work-diary-" + isoDate(fromDate) + "_to_" + isoDate(toDate) + ".docx";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("Word document downloaded");
+  }
+
+  els.exportBtn.addEventListener("click", function(){
+    var all = {};
+    Object.keys(localStorage).forEach(function(k){
+      if(k.indexOf(LS_WEEK_PREFIX) === 0 || k === LS_PROFILE || k === LS_STREAM || k === LS_SETTINGS || k === LS_TEMPLATE){
+        all[k] = localStorage.getItem(k);
+      }
+    });
+    var blob = new Blob([JSON.stringify(all,null,2)], {type:"application/json"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "work-diary-backup-"+isoDate(new Date())+".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("Backup downloaded");
+  });
+
+  els.importBtn.addEventListener("click", function(){ els.importInput.click(); });
+  els.importInput.addEventListener("change", function(e){
+    var file = e.target.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var data = JSON.parse(reader.result);
+        Object.keys(data).forEach(function(k){ localStorage.setItem(k, data[k]); });
+        state.stream = localStorage.getItem(LS_STREAM) || state.stream;
+        showToast("Backup restored");
+        gotoWeek(state.weekStart);
+        renderProfile();
+        renderCollegeName();
+      }catch(err){
+        showToast("Could not read that file");
+      }
+    };
+    reader.readAsText(file);
+    els.importInput.value = "";
+  });
+
+  window.addEventListener("beforeunload", function(){
+    if(state.dirty) saveWeek();
+  });
+
+  /* ---------- Service worker (best-effort, ignored on file://) ---------- */
+  if('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+
+  /* ---------- Add to Home Screen (Android Chrome / Edge) ---------- */
+  var deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    els.installBtn.hidden = false;
+  });
+  els.installBtn.addEventListener('click', function(){
+    if(!deferredInstallPrompt) return;
+    els.installBtn.hidden = true;
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function(choice){
+      if(choice.outcome !== 'accepted'){ els.installBtn.hidden = false; }
+      deferredInstallPrompt = null;
+    });
+  });
+  window.addEventListener('appinstalled', function(){
+    els.installBtn.hidden = true;
+    deferredInstallPrompt = null;
+    showToast('Installed — find it on your home screen');
+  });
+
+  /* ---------- Init ---------- */
+  renderProfile();
+  renderCollegeName();
+  gotoWeek(new Date());
+  renderSaveStatus();
+})();
+</script>
+</body>
+</html>
